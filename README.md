@@ -92,6 +92,24 @@ js/
   game.js           主循环与游戏状态机
 ```
 
+## 文件结构
+
+```
+index.html          ★ 单文件成品（227 KB）—— 双击即玩，自包含无外部依赖
+build.js            合并构建脚本（src/ → index.html）
+src/
+  index.html        页面骨架（开发版）
+  css/style.css     像素风 UI 样式
+  js/               11 个 JS 模块（见上表）
+screenshots/        各界面截图
+```
+
+**开发流程**：修改 `src/` 下的源码 → 运行 `npm run build` → 重新生成根目录的 `index.html`。
+`index.html` 是**自动生成**的产物，请勿直接编辑。
+
+若只想玩、不打算改代码，直接拿走根目录的 `index.html` 一个文件即可 ——
+它包含全部 CSS 与 JS，不请求任何外部资源（已在隔离目录中验证：仅 1 次请求，即文件自身）。
+
 ## 数据一览
 
 - **8 种作物**：萝卜、土豆、小麦、番茄、玉米、蔓越莓、南瓜、霜莓
@@ -106,9 +124,11 @@ js/
 
 ```bash
 npm install          # 仅测试需要（playwright-core）
+npm run build        # 从 src/ 重新生成单文件 index.html
 npm run test         # 无头逻辑测试（98 项）
 npm run test:browser # 真实浏览器渲染与交互测试（66 项）
 npm run test:play    # 完整游戏流程测试（39 项）
+npm run test:all     # 构建 + 全部测试
 ```
 
-游戏本体运行**不需要**任何依赖。
+游戏本体运行**不需要**任何依赖 —— `index.html` 单文件即可运行。
