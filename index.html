@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a22">
+<title>方块田园 · Blockfarm</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 标题界面 ============ -->
+<div id="title-screen">
+  <div class="title-wrap">
+    <h1 class="game-title">方块田园</h1>
+    <p class="game-sub">农场经营 · 方块建造 · 深渊地牢</p>
+    <div class="title-menu">
+      <button id="btn-new" class="title-btn primary">开始新游戏</button>
+      <button id="btn-continue" class="title-btn">继续游戏</button>
+      <button id="btn-help-title" class="title-btn">操作说明</button>
+    </div>
+    <div class="title-note">纯前端单机 · 无需联网 · 自动存档到本地</div>
+  </div>
+</div>
+
+<!-- ============ 游戏主体 ============ -->
+<div id="game-root" style="display:none;">
+
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ---- HUD ---- -->
+  <div id="hud">
+    <!-- 顶部左：时间天气 -->
+    <div class="hud-block hud-top-left">
+      <div class="hud-card">
+        <div id="hud-clock" class="hud-clock">第 1 天 · 春季 · 06:00</div>
+        <div id="hud-weather" class="hud-weather">晴</div>
+      </div>
+      <div class="hud-card stat-card">
+        <div class="bar-row">
+          <span class="bar-label">HP</span>
+          <div class="bar bar-hp"><div id="bar-hp" class="bar-fill"></div></div>
+          <span id="hp-text" class="bar-text">100/100</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">MP</span>
+          <div class="bar bar-mp"><div id="bar-mp" class="bar-fill"></div></div>
+          <span id="mp-text" class="bar-text">30/30</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">体力</span>
+          <div class="bar bar-stam"><div id="bar-stam" class="bar-fill"></div></div>
+          <span class="bar-text"></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">XP</span>
+          <div class="bar bar-xp"><div id="bar-xp" class="bar-fill"></div></div>
+          <span id="xp-text" class="bar-text">Lv.1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 顶部右：金币等级 + 按钮 -->
+    <div class="hud-block hud-top-right">
+      <div class="hud-card right-card">
+        <div class="gold-row">
+          <span class="coin-icon">●</span>
+          <span id="hud-gold">0</span>
+          <span class="sep">|</span>
+          <span id="hud-level">Lv.1</span>
+        </div>
+        <div class="btn-row">
+          <button class="mini-btn" data-open="inventory" title="背包 (I)">背包</button>
+          <button class="mini-btn" data-open="craft" title="合成 (B)">合成</button>
+          <button class="mini-btn" data-open="shop" title="商店 (P)">商店</button>
+          <button class="mini-btn" data-open="quests" title="指引">指引</button>
+          <button class="mini-btn" data-open="help" title="帮助 (H)">帮助</button>
+          <button class="mini-btn" id="btn-save" title="保存">保存</button>
+          <button class="mini-btn" id="btn-touch" title="触屏 (V)">触屏</button>
+        </div>
+      </div>
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="130" height="130"></canvas>
+        <div class="minimap-label">地图</div>
+      </div>
+    </div>
+
+    <!-- 底部：快捷栏 -->
+    <div id="hotbar"></div>
+
+    <!-- 底部左：交互提示 -->
+    <div id="action-hint"></div>
+
+    <!-- 提示条 -->
+    <div id="toast-box"></div>
+  </div>
+
+  <!-- ---- 触屏控制层 ---- -->
+  <div id="touch-layer">
+    <div id="joystick"><div id="joystick-knob"></div></div>
+    <div class="touch-right">
+      <button class="tbtn tbtn-a" data-btn="attack">攻</button>
+      <button class="tbtn tbtn-b" data-btn="interact">E</button>
+      <button class="tbtn tbtn-c" data-btn="dash">闪</button>
+      <button class="tbtn tbtn-d" data-btn="wave">剑</button>
+      <button class="tbtn tbtn-e" data-btn="heal">治</button>
+    </div>
+  </div>
+
+  <!-- ---- 遮罩 ---- -->
+  <div id="overlay"></div>
+
+  <!-- ---- 面板 ---- -->
+  <div id="panel-inventory" class="panel">
+    <div class="panel-head">
+      <h2>背包</h2>
+      <button class="close-btn" data-close>✕</button>
+    </div>
+    <div class="panel-body"></div>
+  </div>
+
+  <div id="panel-craft" class="panel">
+    <div class="panel-head">
+      <h2>合成</h2>
+      <button class="close-btn" data-close>✕</button>
+    </div>
+    <div class="panel-body"></div>
+  </div>
+
+  <div id="panel-shop" class="panel">
+    <div class="panel-head">
+      <h2>杂货商店</h2>
+      <button class="close-btn" data-close>✕</button>
+    </div>
+    <div class="panel-body"></div>
+  </div>
+
+  <div id="panel-quests" class="panel">
+    <div class="panel-head">
+      <h2>旅程指引</h2>
+      <button class="close-btn" data-close>✕</button>
+    </div>
+    <div class="panel-body"></div>
+  </div>
+
+  <div id="panel-help" class="panel">
+    <div class="panel-head">
+      <h2>操作说明</h2>
+      <button class="close-btn" data-close>✕</button>
+    </div>
+    <div class="panel-body"></div>
+  </div>
+
+  <!-- ---- 弹窗 ---- -->
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">物品</h3>
+        <button class="close-btn" data-modal-close>✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/world.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/farming.js"></script>
+<script src="js/input.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/save.js"></script>
+<script src="js/game.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    Game.boot();
+    /* HUD 快捷按钮 */
+    document.querySelectorAll('[data-open]').forEach(function (b) {
+      b.addEventListener('click', function () { UI.toggle(b.getAttribute('data-open')); });
+    });
+    document.getElementById('btn-save').addEventListener('click', function () { Save.save(Game); });
+    document.getElementById('btn-touch').addEventListener('click', function () {
+      UI.toggleTouch();
+      localStorage.setItem('bf_touch_pref', Input.showTouch ? '1' : '0');
+    });
+    document.querySelectorAll('[data-modal-close]').forEach(function (b) {
+      b.addEventListener('click', function () { UI.closeModal(); });
+    });
+    /* 阻止右键菜单 */
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target.closest('#game-root')) e.preventDefault();
+    });
+  });
+</script>
+</body>
+</html>

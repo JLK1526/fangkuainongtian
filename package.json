@@ -1,0 +1,15 @@
+{
+  "name": "blockfarm",
+  "version": "1.0.0",
+  "description": "方块田园 — 像素风农场经营 + 方块建造 + 随机地牢探索（纯前端单机）",
+  "private": true,
+  "scripts": {
+    "test": "node test-headless.js",
+    "test:browser": "node test-browser.js",
+    "test:play": "node test-playthrough.js",
+    "test:all": "node test-headless.js && node test-browser.js && node test-playthrough.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
